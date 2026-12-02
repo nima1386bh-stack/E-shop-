@@ -1,0 +1,17 @@
+<article class="product-card">
+  <div class="product-media">
+    <img src="<%= p.imageUrl %>" alt="<%= p.name %>" loading="lazy" />
+  </div>
+  <div class="product-body">
+    <h3 class="product-title"><a href="/shop/product-details/<%= p._id %>"><%= p.name %></a></h3>
+    <p class="product-desc"><%= p.description %></p>
+    <div class="price"><%= formatPrice(p.price) %> <small>ریال</small></div>
+  </div>
+  <div class="product-actions">
+    <% if (isAuthenticated) { %>
+      <%- include('add_to_cart', { productId: p._id }) %>
+    <% } else { %>
+      <a class="btn btn-ghost btn-sm btn-block" href="/shop/product-details/<%= p._id %>">مشاهده جزئیات</a>
+    <% } %>
+  </div>
+</article>

@@ -1,0 +1,73 @@
+<%- include('../includes/head.ejs') %>
+<%- include('../includes/header.ejs') %>
+
+<main>
+  <% if (typeof showHero !== 'undefined' && showHero) { %>
+  <section class="hero">
+    <div class="container hero-inner">
+      <div>
+        <span class="hero-badge"><span class="dot"></span> ارسال سریع به سراسر کشور</span>
+        <h1>دنیای <em>دیجیتال</em>،<br />یک کلیک آن‌طرف‌تر</h1>
+        <p>جدیدترین گجت‌ها و لوازم الکترونیکی را با بهترین قیمت و گارانتی معتبر از ما بخرید.</p>
+        <form class="search-box" action="/shop/product-list" method="get">
+          <svg class="icon"><use href="#i-search"/></svg>
+          <input type="search" name="q" placeholder="دنبال چی می‌گردی؟ مثلاً هدفون…" />
+          <button class="btn btn-primary btn-sm" type="submit">جستجو</button>
+        </form>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="hero-center"><svg class="icon"><use href="#i-bolt"/></svg></div>
+        <div class="hero-card c1"><span class="ic"><svg class="icon"><use href="#i-shield"/></svg></span> گارانتی اصالت</div>
+        <div class="hero-card c2"><span class="ic"><svg class="icon"><use href="#i-truck"/></svg></span> ارسال سریع</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="container features-grid">
+      <div class="feature"><span class="ic"><svg class="icon"><use href="#i-shield"/></svg></span><div><b>ضمانت اصالت کالا</b><span>همه‌ی محصولات اورجینال</span></div></div>
+      <div class="feature"><span class="ic"><svg class="icon"><use href="#i-truck"/></svg></span><div><b>ارسال سریع</b><span>تحویل در کمترین زمان</span></div></div>
+      <div class="feature"><span class="ic"><svg class="icon"><use href="#i-check"/></svg></span><div><b>پرداخت امن</b><span>خرید مطمئن و بی‌دغدغه</span></div></div>
+    </div>
+  </section>
+  <% } else { %>
+  <div class="container page-title">
+    <h1>محصولات</h1>
+    <form class="search-box" style="margin-top:1rem;box-shadow:var(--shadow-sm);border:1px solid var(--line)" action="/shop/product-list" method="get">
+      <svg class="icon"><use href="#i-search"/></svg>
+      <input type="search" name="q" value="<%= typeof q !== 'undefined' ? q : '' %>" placeholder="جستجوی محصول…" />
+      <button class="btn btn-primary btn-sm" type="submit">جستجو</button>
+    </form>
+  </div>
+  <% } %>
+
+  <section class="section">
+    <div class="container">
+      <% if (typeof showHero !== 'undefined' && showHero) { %>
+      <div class="section-head">
+        <div><h2>جدیدترین محصولات</h2><p>تازه‌ترین کالاهای اضافه‌شده به فروشگاه</p></div>
+        <a class="btn btn-ghost btn-sm" href="/shop/product-list">مشاهده همه</a>
+      </div>
+      <% } %>
+
+      <% if (products.length > 0) { %>
+      <div class="grid">
+        <% products.forEach(p => { %>
+          <%- include('../includes/product-card', { p }) %>
+        <% }) %>
+      </div>
+      <% } else { %>
+      <div class="empty">
+        <div class="big"><svg class="icon"><use href="#i-box"/></svg></div>
+        <h3>محصولی پیدا نشد</h3>
+        <p><%= (typeof q !== 'undefined' && q) ? 'نتیجه‌ای برای جستجوی شما وجود ندارد.' : 'هنوز محصولی به فروشگاه اضافه نشده است.' %></p>
+        <% if (isAuthenticated) { %><a class="btn btn-primary" href="/admin/add-product"><svg class="icon"><use href="#i-plus"/></svg> افزودن محصول</a><% } %>
+      </div>
+      <% } %>
+    </div>
+  </section>
+</main>
+
+<%- include('../includes/end.ejs') %>

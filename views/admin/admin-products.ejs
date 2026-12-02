@@ -1,0 +1,42 @@
+<%- include('../includes/head.ejs') %>
+<%- include('../includes/header.ejs') %>
+
+<main class="container">
+  <div class="section-head" style="padding-top:2.2rem">
+    <div><h1 style="font-size:1.9rem;font-weight:800">مدیریت محصولات</h1><p>ویرایش و حذف محصولات فروشگاه</p></div>
+    <a class="btn btn-primary" href="/admin/add-product"><svg class="icon"><use href="#i-plus"/></svg> افزودن محصول</a>
+  </div>
+
+  <% if (adminProds.length > 0) { %>
+  <div class="admin-grid">
+    <% adminProds.forEach(p => { %>
+    <article class="admin-card">
+      <img src="<%= p.imageUrl %>" alt="<%= p.name %>" />
+      <div>
+        <h3><%= p.name %></h3>
+        <p><%= p.description %></p>
+        <div class="price" style="margin:0"><%= formatPrice(p.price) %> <small>ریال</small></div>
+        <div class="row-actions">
+          <a class="btn btn-ghost btn-sm" href="/admin/admin-edit-product/<%= p._id %>?edit=true"><svg class="icon"><use href="#i-edit"/></svg> ویرایش</a>
+          <!-- حذف با POST + CSRF -->
+          <form action="/admin/admin-delete-product" method="post" data-confirm="این محصول حذف شود؟">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+            <input type="hidden" name="productId" value="<%= p._id %>" />
+            <button class="btn btn-danger-soft btn-sm" type="submit"><svg class="icon"><use href="#i-trash"/></svg> حذف</button>
+          </form>
+        </div>
+      </div>
+    </article>
+    <% }) %>
+  </div>
+  <% } else { %>
+  <div class="empty" style="margin-block:1.5rem 3rem">
+    <div class="big"><svg class="icon"><use href="#i-box"/></svg></div>
+    <h3>هنوز محصولی اضافه نکرده‌اید</h3>
+    <p>اولین محصول فروشگاه را همین حالا بسازید.</p>
+    <a class="btn btn-primary" href="/admin/add-product">افزودن محصول</a>
+  </div>
+  <% } %>
+</main>
+
+<%- include('../includes/end.ejs') %>

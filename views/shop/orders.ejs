@@ -1,0 +1,45 @@
+<%- include('../includes/head.ejs') %>
+<%- include('../includes/header.ejs') %>
+
+<main class="container">
+  <div class="page-title"><h1>سفارش‌های من</h1><p>تاریخچه‌ی خریدهای شما</p></div>
+
+  <% if (orders.length > 0) { %>
+  <div class="orders" style="margin-top:1.2rem">
+    <% orders.forEach(order => {
+         const date = (order.createdAt || order._id.getTimestamp()).toLocaleDateString('fa-IR');
+         const orderTotal = order.products.reduce((s, i) => s + (i.product.price || 0) * i.quantity, 0);
+    %>
+    <article class="order-card">
+      <div class="order-head">
+        <div class="code">سفارش<small><%= order._id %></small></div>
+        <div class="meta">
+          <span>تاریخ: <%= date %></span>
+          <span>تعداد اقلام: <%= order.products.reduce((s, i) => s + i.quantity, 0).toLocaleString('fa-IR') %></span>
+        </div>
+      </div>
+      <ul class="order-items">
+        <% order.products.forEach(item => { %>
+        <li>
+          <img src="<%= item.product.imageUrl %>" alt="" />
+          <strong><%= item.product.name %></strong>
+          <span class="qty-tag"><%= item.quantity.toLocaleString('fa-IR') %> عدد</span>
+          <span class="pr"><%= formatPrice(item.product.price) %> ریال</span>
+        </li>
+        <% }) %>
+      </ul>
+      <div class="order-foot"><span>جمع کل</span><span><%= formatPrice(orderTotal) %> ریال</span></div>
+    </article>
+    <% }) %>
+  </div>
+  <% } else { %>
+  <div class="empty" style="margin-block:1.5rem 3rem">
+    <div class="big"><svg class="icon"><use href="#i-box"/></svg></div>
+    <h3>هنوز سفارشی ثبت نکرده‌اید</h3>
+    <p>اولین خرید خود را همین حالا انجام دهید.</p>
+    <a class="btn btn-primary" href="/shop/product-list">شروع خرید</a>
+  </div>
+  <% } %>
+</main>
+
+<%- include('../includes/end.ejs') %>

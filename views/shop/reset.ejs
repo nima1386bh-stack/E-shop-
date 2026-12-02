@@ -1,0 +1,20 @@
+<%- include('../includes/head.ejs') %>
+<main class="auth-shell">
+  <div class="auth-card">
+    <a class="brand" href="/shop"><span class="brand-mark"><svg class="icon"><use href="#i-bolt"/></svg></span> E-Shop</a>
+    <h1>بازیابی رمز عبور</h1>
+    <p class="sub">ایمیل خود را وارد کنید تا لینک بازیابی برایتان ارسال شود.</p>
+
+    <form action="/postReset" method="post">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+      <div class="field">
+        <label for="email">ایمیل</label>
+        <input id="email" class="input ltr" type="email" name="email" placeholder="you@example.com" required autofocus />
+      </div>
+      <button class="btn btn-primary btn-block" type="submit">ارسال لینک بازیابی</button>
+    </form>
+
+    <div class="auth-foot"><a href="/getLogin">بازگشت به ورود</a></div>
+  </div>
+</main>
+<%- include('../includes/end.ejs', { minimal: true }) %>

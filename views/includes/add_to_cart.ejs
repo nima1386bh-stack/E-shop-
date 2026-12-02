@@ -1,0 +1,7 @@
+<form action="/shop/cart" method="POST">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+  <input type="hidden" name="cartId" value="<%= productId %>" />
+  <button class="btn btn-primary btn-block <%= typeof big !== 'undefined' && big ? '' : 'btn-sm' %>" type="submit">
+    <svg class="icon"><use href="#i-cart"/></svg> افزودن به سبد
+  </button>
+</form>

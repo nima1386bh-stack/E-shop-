@@ -1,0 +1,33 @@
+<%- include('../includes/head.ejs') %>
+<main class="auth-shell">
+  <div class="auth-card">
+    <a class="brand" href="/shop"><span class="brand-mark"><svg class="icon"><use href="#i-bolt"/></svg></span> E-Shop</a>
+    <h1>ساخت حساب جدید</h1>
+    <p class="sub">در چند ثانیه عضو شوید و خرید را شروع کنید.</p>
+
+    <form action="/postSignUp" method="post">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+      <div class="field">
+        <label for="user_name">نام کاربری</label>
+        <input id="user_name" class="input ltr" type="text" name="user_name" placeholder="username" minlength="4" maxlength="16" required />
+        <div class="hint">بین ۴ تا ۱۶ کاراکتر (انگلیسی)</div>
+      </div>
+      <div class="field">
+        <label for="email">ایمیل</label>
+        <input id="email" class="input ltr" type="email" name="email" placeholder="you@example.com" required />
+      </div>
+      <div class="field">
+        <label for="password">رمز عبور</label>
+        <input id="password" class="input ltr" type="password" name="password" placeholder="حداقل ۶ کاراکتر" minlength="6" required />
+      </div>
+      <div class="field">
+        <label for="re_password">تکرار رمز عبور</label>
+        <input id="re_password" class="input ltr" type="password" name="re_password" placeholder="••••••••" minlength="6" required />
+      </div>
+      <button class="btn btn-primary btn-block" type="submit">ثبت‌نام</button>
+    </form>
+
+    <div class="auth-foot">قبلاً ثبت‌نام کرده‌اید؟ <a href="/getLogin">وارد شوید</a></div>
+  </div>
+</main>
+<%- include('../includes/end.ejs', { minimal: true }) %>

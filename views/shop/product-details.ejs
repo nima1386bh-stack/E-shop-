@@ -1,0 +1,28 @@
+<%- include('../includes/head.ejs') %>
+<%- include('../includes/header.ejs') %>
+
+<main class="container">
+  <nav class="crumbs">
+    <a href="/shop">خانه</a> / <a href="/shop/product-list">محصولات</a> / <span><%= productDetail.name %></span>
+  </nav>
+
+  <section class="detail">
+    <div class="detail-media">
+      <img src="<%= productDetail.imageUrl %>" alt="<%= productDetail.name %>" />
+    </div>
+    <div class="detail-info">
+      <span class="chip"><svg class="icon" style="width:14px;height:14px"><use href="#i-shield"/></svg> گارانتی اصالت و سلامت فیزیکی</span>
+      <h1><%= productDetail.name %></h1>
+      <p class="desc"><%= productDetail.description %></p>
+      <div class="detail-price"><%= formatPrice(productDetail.price) %> <small>ریال</small></div>
+      <% if (isAuthenticated) { %>
+        <%- include('../includes/add_to_cart', { productId: productDetail._id, big: true }) %>
+      <% } else { %>
+        <a class="btn btn-primary btn-block" href="/getLogin">برای خرید وارد شوید</a>
+      <% } %>
+      <a class="btn btn-ghost" href="/shop/product-list"><svg class="icon"><use href="#i-arrow"/></svg> بازگشت به محصولات</a>
+    </div>
+  </section>
+</main>
+
+<%- include('../includes/end.ejs') %>

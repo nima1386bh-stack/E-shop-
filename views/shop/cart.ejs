@@ -1,0 +1,64 @@
+<%- include('../includes/head.ejs') %>
+<%- include('../includes/header.ejs') %>
+
+<main class="container">
+  <div class="page-title"><h1>سبد خرید</h1><p>محصولات انتخاب‌شده‌ی شما</p></div>
+
+  <% if (items.length > 0) { %>
+  <div class="cart-layout" style="margin-top:1.2rem">
+    <div class="cart-list">
+      <% items.forEach(item => { %>
+      <div class="cart-item">
+        <img src="<%= item.productId.imageUrl %>" alt="<%= item.productId.name %>" />
+        <div>
+          <h3><a href="/shop/product-details/<%= item.productId._id %>" style="color:inherit"><%= item.productId.name %></a></h3>
+          <div class="unit"><%= formatPrice(item.productId.price) %> ریال</div>
+        </div>
+        <div class="qty">
+          <form action="/shop/cart/change_quantity" method="post">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+            <input type="hidden" name="productId" value="<%= item.productId._id %>" />
+            <input type="hidden" name="action" value="dec" />
+            <button type="submit" aria-label="کم کردن"><svg class="icon"><use href="#i-minus"/></svg></button>
+          </form>
+          <span><%= item.quantity.toLocaleString('fa-IR') %></span>
+          <form action="/shop/cart/change_quantity" method="post">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+            <input type="hidden" name="productId" value="<%= item.productId._id %>" />
+            <input type="hidden" name="action" value="inc" />
+            <button type="submit" aria-label="زیاد کردن"><svg class="icon"><use href="#i-plus"/></svg></button>
+          </form>
+        </div>
+        <div class="line-total"><%= formatPrice(item.productId.price * item.quantity) %> <small>ریال</small></div>
+        <form class="remove" action="/shop/cart/delete_cart_item" method="post" style="margin:0">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+          <input type="hidden" name="deleted_item" value="<%= item.productId._id %>" />
+          <button type="submit" class="icon-btn" aria-label="حذف"><svg class="icon"><use href="#i-trash"/></svg></button>
+        </form>
+      </div>
+      <% }) %>
+    </div>
+
+    <aside class="summary">
+      <h3>خلاصه سفارش</h3>
+      <div class="row"><span>تعداد اقلام</span><span><%= items.reduce((s, i) => s + i.quantity, 0).toLocaleString('fa-IR') %></span></div>
+      <div class="row total"><span>مبلغ قابل پرداخت</span><span><%= formatPrice(total) %> ریال</span></div>
+      <!-- قبلاً این فرم توکن CSRF نداشت و ثبت سفارش همیشه با خطای 403 رد می‌شد -->
+      <form action="/shop/postOrder" method="post">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+        <button class="btn btn-ok btn-block" type="submit"><svg class="icon"><use href="#i-check"/></svg> ثبت سفارش</button>
+      </form>
+      <a class="btn btn-ghost btn-block" style="margin-top:.6rem" href="/shop/product-list">ادامه خرید</a>
+    </aside>
+  </div>
+  <% } else { %>
+  <div class="empty" style="margin-block:1.5rem 3rem">
+    <div class="big"><svg class="icon"><use href="#i-cart"/></svg></div>
+    <h3>سبد خرید شما خالی است</h3>
+    <p>چند محصول به سبد اضافه کنید تا اینجا نمایش داده شود.</p>
+    <a class="btn btn-primary" href="/shop/product-list">مشاهده محصولات</a>
+  </div>
+  <% } %>
+</main>
+
+<%- include('../includes/end.ejs') %>

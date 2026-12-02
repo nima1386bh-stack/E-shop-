@@ -1,0 +1,9 @@
+<%- include('includes/head.ejs') %>
+<%- include('includes/header.ejs') %>
+<main class="container error-page">
+  <div class="error-code"><%= code %></div>
+  <h2><%= pageTitle %></h2>
+  <p><%= message %></p>
+  <a class="btn btn-primary" href="/shop"><svg class="icon"><use href="#i-arrow"/></svg> بازگشت به فروشگاه</a>
+</main>
+<%- include('includes/end.ejs') %>
